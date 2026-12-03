@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel ÁguaVida – Demonstração</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body class="locked">
+<div id="login"><form class="modal" id="lf" novalidate>
+  <span class="logo"><i></i>Água<b>Vida</b></span>
+  <h3>Entrar no painel</h3><span class="demo">Login demonstrativo</span>
+  <div class="f"><label for="lu">Usuário</label><input id="lu" autocomplete="username" required></div>
+  <div class="f"><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" required></div>
+  <p class="err" id="le" hidden>Usuário ou senha incorretos.</p>
+  <button class="btn btn-p">Entrar</button>
+</form></div>
+<aside id="side">
+  <span class="logo"><i></i>Água<b>Vida</b></span>
+  <nav id="menu">
+    <button data-v="dash" class="on">Dashboard</button>
+    <button data-v="pedidos">Pedidos</button>
+    <button data-v="clientes">Clientes</button>
+    <button data-v="produtos">Produtos</button>
+    <button data-v="estoque">Estoque</button>
+    <button data-v="fin">Financeiro</button>
+  </nav>
+  <div class="note"><span class="demo">Demonstração</span><p>Dados fictícios, salvos apenas neste navegador.</p><a href="#" id="out">Sair</a></div>
+</aside>
+<div id="main">
+  <header class="top">
+    <button class="mb" id="mb" aria-label="Menu">☰</button>
+    <h1 id="ttl">Dashboard</h1>
+    <span class="demo">Modo demonstração</span>
+    <button class="btn btn-p" id="novo">+ Registrar pedido</button>
+  </header>
+  <main>
+    <section id="v-dash" class="view on">
+      <div class="kpis" id="kpis"></div>
+      <div class="two">
+        <div class="panel"><h2>Vendas da semana</h2><div class="bars" id="bars"></div></div>
+        <div class="panel"><h2>Últimos pedidos</h2><div id="rec"></div></div>
+      </div>
+    </section>
+    <section id="v-pedidos" class="view">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar cliente ou endereço...">
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="panel tw"><table><thead><tr><th>Cliente</th><th>Endereço</th><th>Itens</th><th>Total</th><th>Horário</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tb"></tbody></table><p class="empty" id="em" hidden>Nenhum pedido encontrado.</p></div>
+    </section>
+    <section id="v-clientes" class="view">
+      <div class="tools"><input id="qc" type="search" placeholder="Buscar por nome ou telefone..."><button class="btn btn-p" id="ncl">+ Novo cliente</button></div>
+      <div class="panel tw"><table><thead><tr><th>Cliente</th><th>Telefone</th><th>Endereço</th><th>Bairro</th><th>Pedidos</th><th>Cadastro</th></tr></thead><tbody id="tc"></tbody></table><p class="empty" id="ec0" hidden>Nenhum cliente encontrado.</p></div>
+    </section>
+    <section id="v-produtos" class="view">
+      <div class="tools"><span class="hint show">Os produtos abaixo aparecem no formulário de pedido, cada um com preço próprio.</span><button class="btn btn-p" id="npd">+ Novo produto</button></div>
+      <div class="panel tw"><table><thead><tr><th>Produto</th><th>Preço (R$)</th><th>Em estoque</th></tr></thead><tbody id="tp"></tbody></table></div>
+    </section>
+    <section id="v-estoque" class="view"><div class="kpis" id="est"></div>
+      <form class="panel" id="ef"><h2>Movimentar estoque</h2><div class="g3"><div class="f"><label for="ep">Produto</label><select id="ep"></select></div><div class="f"><label for="et">Tipo</label><select id="et"><option value="entrada">Entrada (somar)</option><option value="ajuste">Corrigir contagem (definir total)</option></select></div><div class="f"><label for="eq">Quantidade</label><input id="eq" type="number" min="0" step="1" required></div></div><div class="row"><button class="btn btn-p">Salvar</button></div></form>
+      <div class="panel"><h2>Movimentações recentes</h2><div id="mov"></div></div></section>
+    <section id="v-fin" class="view"><div class="kpis" id="fk"></div><div class="panel tw"><h2>Lançamentos</h2><table><thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Valor</th></tr></thead><tbody id="tf"></tbody></table></div></section>
+  </main>
+</div>
+<div class="ov" id="ov"><form class="modal" id="nf">
+  <h3>Registrar pedido</h3>
+  <div class="f"><label for="nb">Buscar cliente (nome ou telefone)</label><input id="nb" autocomplete="off" placeholder="Digite para buscar..."><div class="sug" id="sg" hidden></div></div>
+  <div class="f"><label for="n1">Cliente</label><input id="n1" required></div>
+  <div class="f"><label for="n4">Telefone</label><input id="n4" required inputmode="tel" placeholder="(11) 90000-0000"><div class="dup" id="nd" hidden></div></div>
+  <div class="f"><label for="n2">Rua / logradouro</label><input id="n2" required placeholder="Ex.: Rua das Acácias"></div><div class="g2"><div class="f"><label for="nN">Número</label><input id="nN" required></div><div class="f"><label for="nC">Complemento</label><input id="nC" placeholder="Apto, sala…"></div></div><div class="f"><label for="nB">Bairro</label><input id="nB" required></div>
+  <div class="f"><label>Produtos</label><div id="np" class="prods"></div></div>
+  <div class="tot">Total: <strong id="nt">R$ 0,00</strong></div><p class="hint" id="nw"></p>
+  <div class="f"><label for="n5">Observações</label><input id="n5" placeholder="Ponto de referência, horário..."></div>
+  <p class="hint" id="nh"></p>
+  <div class="row"><button type="button" class="btn btn-g" id="nc">Cancelar</button><button class="btn btn-p">Registrar</button></div>
+</form></div>
+<div class="ov" id="ovc"><form class="modal" id="cf">
+  <h3>Novo cliente</h3>
+  <div class="f"><label for="c1">Nome</label><input id="c1" required></div>
+  <div class="f"><label for="c2">Telefone</label><input id="c2" required inputmode="tel" placeholder="(11) 90000-0000"><div class="dup" id="cd" hidden></div></div>
+  <div class="f"><label for="c3">Rua / logradouro</label><input id="c3"></div><div class="g2"><div class="f"><label for="cN">Número</label><input id="cN"></div><div class="f"><label for="cC">Complemento</label><input id="cC" placeholder="Apto, sala…"></div></div>
+  <div class="f"><label for="c4">Bairro</label><input id="c4"></div>
+  <div class="row"><button type="button" class="btn btn-g" id="cc">Cancelar</button><button class="btn btn-p">Cadastrar</button></div>
+</form></div>
+<div class="ov" id="ovp"><form class="modal" id="pf">
+  <h3>Novo produto</h3>
+  <div class="f"><label for="p1">Nome</label><input id="p1" required></div>
+  <div class="g2"><div class="f"><label for="p2">Preço (R$)</label><input id="p2" type="number" min="0" step="0.01" required></div><div class="f"><label for="p3">Estoque inicial</label><input id="p3" type="number" min="0" step="1" value="0"></div></div>
+  <div class="row"><button type="button" class="btn btn-g" id="pc">Cancelar</button><button class="btn btn-p">Cadastrar</button></div>
+</form></div>
+<div class="ov" id="ovh"><div class="modal"><h3 id="ht"></h3><p class="hint" id="hs"></p><div id="hl"></div><div class="row"><button type="button" class="btn btn-g" id="hc">Fechar</button></div></div></div>
+<div id="toast"></div>
+<script src="../assets/store.js"></script>
+<script src="painel.js"></script>
+</body></html>
